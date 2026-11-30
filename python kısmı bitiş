@@ -1,4 +1,4 @@
-gold = 1000
+gold = 100000
 can = 100
 envanter = [
     {"ad": "Tahta Kilic", "hasar": 10}
@@ -28,14 +28,8 @@ def oyunu_kaydet(can, gold, envanter, zirh, ad, iksir):
     can_iksir_adet = iksir[0]["adet"]
     guc_iksir_adet = iksir[1]["adet"]
 
-    dosya = open("kayit.txt", "w")
-    dosya.write(f"{can}\n")
-    dosya.write(f"{gold}\n")
-    dosya.write(f"{silah_ad}|{silah_hasar}\n")
-    dosya.write(f"{zirh_ad}|{zirh_savunma}\n")
-    dosya.write(f"{ad}\n")
-    dosya.write(f"{can_iksir_adet}|{guc_iksir_adet}\n")
-    dosya.close()
+    with open("kayit.txt", "w", encoding="utf-8")as dosya:
+       dosya.write(f"{can}\n{gold}\n{silah_ad}|{silah_hasar}\n{zirh_ad}|{zirh_savunma}\n{ad}\n{can_iksir_adet}|{guc_iksir_adet}\n")
     print("Oyun kayit.txt dosyasina kaydedildi.")
 
 def kaydi_yukle(can, gold, envanter, zirh, ad, iksir):
